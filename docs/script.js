@@ -1,4 +1,4 @@
-// Vidlora website — shared behaviour
+// VownLoad website — shared behaviour
 document.addEventListener("DOMContentLoaded", () => {
   // Scroll reveal (matches the app's soft fade-in feel). Without an
   // observer (or with reduced motion) everything is shown immediately.
@@ -43,16 +43,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // Download buttons: resolve the newest release asset per platform, so the
   // links keep working when the version number in file names changes.
   const releasesApi =
-    "https://api.github.com/repos/TheNewAge-Techie/Vidlora-Releases/releases/latest";
+    "https://api.github.com/repos/TheNewAge-Techie/VownLoad-Releases/releases/latest";
   const matchesPlatform = (name, platform) => {
     const lower = name.toLowerCase();
     if (platform === "android")
-      return lower.startsWith("vidlora-android-") && lower.endsWith(".apk");
+      return lower.startsWith("vowndload-android-") && lower.endsWith(".apk");
     if (platform === "windows")
-      return lower.startsWith("vidlora-windows-") && lower.endsWith(".zip");
+      return lower.startsWith("vowndload-windows-") && lower.endsWith(".zip");
     if (platform === "linux")
       return (
-        lower.startsWith("vidlora-linux-") &&
+        lower.startsWith("vowndload-linux-") &&
         (lower.endsWith(".tar.gz") || lower.endsWith(".tgz"))
       );
     return false;

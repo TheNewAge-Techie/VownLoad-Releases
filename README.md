@@ -1,20 +1,20 @@
-# Vidlora — Downloads
+# VownLoad — Downloads
 
-Official Vidlora app releases for **Android**, **Windows** and **Linux**.
+Official VownLoad app releases for **Android**, **Windows** and **Linux**.
 This repository contains only downloadable app files — no source code.
 
-🌐 **Website:** https://thenewage-techie.github.io/Vidlora-Releases/
+🌐 **Website:** https://thenewage-techie.github.io/VownLoad-Releases/
 
 ## Download
 
-Go to the [latest release](https://github.com/TheNewAge-Techie/Vidlora-Releases/releases/latest)
+Go to the [latest release](https://github.com/TheNewAge-Techie/VownLoad-Releases/releases/latest)
 and pick the file for your platform:
 
 | Platform | File |
 |---|---|
-| Android (phone/tablet) | `vidlora-android-0.0.1.apk` |
-| Windows (64-bit) | `vidlora-windows-0.0.1.zip` |
-| Linux (64-bit) | `vidlora-linux-0.0.1.tar.gz` |
+| Android (phone/tablet) | `vowndload-android-0.0.1.apk` |
+| Windows (64-bit) | `vowndload-windows-0.0.1.zip` |
+| Linux (64-bit) | `vowndload-linux-0.0.1.tar.gz` |
 
 > The version number in the file name changes with each release
 > (for example `0.0.2`). Always use the newest release.
@@ -42,7 +42,7 @@ and pick the file for your platform:
    Android videos support the popup (picture-in-picture) mode button,
    and playback continues in the background with notification controls.
    Audio keeps playing even with the screen off.
-5. **Find files:** Completed downloads are saved in `Downloads/Vidlora`
+5. **Find files:** Completed downloads are saved in `Downloads/VownLoad`
    on Android, or in the folder shown in Settings on desktop.
 6. **Update the app:** Settings → **Check** button at the top.
    The app downloads and installs the newest release itself.
@@ -51,8 +51,8 @@ and pick the file for your platform:
 
 - **Android:** Open the `.apk` file. If Android asks, allow installs from
   this source once, then tap Install.
-- **Windows:** Extract the `.zip`, then run `vidlora.exe`.
-- **Linux:** Extract the `.tar.gz`, then run `./vidlora` from the folder.
+- **Windows:** Extract the `.zip`, then run `vowndload.exe`.
+- **Linux:** Extract the `.tar.gz`, then run `./vowndload` from the folder.
   The in-app player needs `libmpv` on Linux (Fedora/Nobara: `dnf install mpv-devel mpv`;
   Debian/Ubuntu: `apt install libmpv-dev mpv`).
 
