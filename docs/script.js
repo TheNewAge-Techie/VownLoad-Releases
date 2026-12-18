@@ -1,10 +1,38 @@
 // Vidlora website — shared behaviour
 document.addEventListener("DOMContentLoaded", () => {
-  // Scroll reveal (matches the app's soft fade-in feel)
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Scroll reveal (matches the app's soft fade-in feel). Without an
+  // observer (or with reduced motion) everything is shown immediately.
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (!("IntersectionObserver" in window) || reduced) {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  }
+
+  // Mobile menu (hamburger under the top bar)
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav");
+  if (menuToggle && nav) {
+    const setOpen = (open) => {
+      nav.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    };
+    menuToggle.addEventListener("click", () =>
+      setOpen(menuToggle.getAttribute("aria-expanded") !== "true"),
+    );
+    nav.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => setOpen(false)),
+    );
+    document.addEventListener("click", (e) => {
+      if (!nav.contains(e.target) && !menuToggle.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
 
   // Mark the current page in the top bar
   const page = location.pathname.split("/").pop() || "index.html";
