@@ -12,14 +12,38 @@ document.addEventListener("DOMContentLoaded", () => {
     if (a.dataset.page === page) a.classList.add("active");
   });
 
-  // Download buttons: always point at the latest release assets
-  const downloads = {
-    android: "https://github.com/TheNewAge-Techie/Vidlora-Releases/releases/latest/download/vidlora-android-0.0.1.apk",
-    windows: "https://github.com/TheNewAge-Techie/Vidlora-Releases/releases/latest/download/vidlora-windows-0.0.1.zip",
-    linux: "https://github.com/TheNewAge-Techie/Vidlora-Releases/releases/latest/download/vidlora-linux-0.0.1.tar.gz",
+  // Download buttons: resolve the newest release asset per platform, so the
+  // links keep working when the version number in file names changes.
+  const releasesApi =
+    "https://api.github.com/repos/TheNewAge-Techie/Vidlora-Releases/releases/latest";
+  const matchesPlatform = (name, platform) => {
+    const lower = name.toLowerCase();
+    if (platform === "android")
+      return lower.startsWith("vidlora-android-") && lower.endsWith(".apk");
+    if (platform === "windows")
+      return lower.startsWith("vidlora-windows-") && lower.endsWith(".zip");
+    if (platform === "linux")
+      return (
+        lower.startsWith("vidlora-linux-") &&
+        (lower.endsWith(".tar.gz") || lower.endsWith(".tgz"))
+      );
+    return false;
   };
-  document.querySelectorAll("[data-dl]").forEach((el) => {
-    const url = downloads[el.dataset.dl];
-    if (url) el.setAttribute("href", url);
-  });
+  const buttons = document.querySelectorAll("[data-dl]");
+  if (buttons.length) {
+    fetch(releasesApi, { headers: { Accept: "application/vnd.github+json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((release) => {
+        const assets = Array.isArray(release?.assets) ? release.assets : [];
+        buttons.forEach((el) => {
+          const asset = assets.find((a) =>
+            matchesPlatform(a.name || "", el.dataset.dl),
+          );
+          // Falls back to the releases page link already in the HTML.
+          if (asset?.browser_download_url)
+            el.setAttribute("href", asset.browser_download_url);
+        });
+      })
+      .catch(() => {});
+  }
 });

@@ -3,6 +3,8 @@
 Official Vidlora app releases for **Android**, **Windows** and **Linux**.
 This repository contains only downloadable app files — no source code.
 
+🌐 **Website:** https://thenewage-techie.github.io/Vidlora-Releases/
+
 ## Download
 
 Go to the [latest release](https://github.com/TheNewAge-Techie/Vidlora-Releases/releases/latest)
